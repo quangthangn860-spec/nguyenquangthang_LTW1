@@ -1,0 +1,4 @@
+body { background-color: #f8f9fa; }
+header img { border-radius: 50%; }
+footer a:hover { text-decoration: underline !important; }
+table th, table td { vertical-align: middle; }
