@@ -1,4 +1,7 @@
 <?php
+/**
+ * Lớp quản lý thông tin sinh viên.
+ */
 class Student
 {
     // Properties
@@ -9,6 +12,7 @@ class Student
     public float $scoreHtml;
     public float $scoreCss;
     public float $scorePhp;
+    public string $className; // Lớp (bổ sung để phục vụ chức năng tìm kiếm ở Câu H)
 
     // Constructor
     public function __construct(
@@ -18,7 +22,8 @@ class Student
         int $birthYear,
         float $scoreHtml,
         float $scoreCss,
-        float $scorePhp
+        float $scorePhp,
+        string $className = ''
     ) {
         $this->studentId = $studentId;
         $this->fullName  = $fullName;
@@ -27,63 +32,112 @@ class Student
         $this->scoreHtml = $scoreHtml;
         $this->scoreCss  = $scoreCss;
         $this->scorePhp  = $scorePhp;
+        $this->className = $className;
     }
 
     // ======= Methods =======
 
-    /** Tính tổng điểm */
+    /**
+     * Tính tổng điểm
+     * @return float
+     */
     public function getTotalScore(): float
     {
-        return $this->scoreHtml + $this->scoreCss + $this->scorePhp;
+        return $this->scoreHtml
+            + $this->scoreCss
+            + $this->scorePhp;
     }
 
-    /** Tuổi dựa trên năm sinh */
+    /**
+     * Tuổi của sinh viên dựa trên năm sinh
+     * @return int
+     */
     public function getAge(): int
     {
-        return (int) date("Y") - $this->birthYear;
+        return (int) date('Y') - $this->birthYear;
     }
 
-    /** Điểm trung bình 3 môn */
+    /**
+     * Điểm trung bình của 3 môn
+     * @return float
+     */
     public function getAverage(): float
     {
-        return round($this->getTotalScore() / 3, 2);
+        return $this->getTotalScore() / 3;
     }
 
-    /** Xếp loại dựa trên điểm trung bình */
+    /**
+     * Xếp loại dựa trên điểm trung bình (gọi lại getAverage())
+     * @return string
+     */
     public function getRank(): string
     {
         $avg = $this->getAverage();
-        if ($avg >= 9.0) return "Xuất sắc";
-        if ($avg >= 8.0) return "Giỏi";
-        if ($avg >= 6.5) return "Khá";
-        if ($avg >= 5.0) return "Trung bình";
+
+        if ($avg >= 9.0) {
+            return "Xuất sắc";
+        } elseif ($avg >= 8.0) {
+            return "Giỏi";
+        } elseif ($avg >= 6.5) {
+            return "Khá";
+        } elseif ($avg >= 5.0) {
+            return "Trung bình";
+        }
+
         return "Yếu";
     }
 
-    /** Học bổng: ĐTB >= 8.0 và không môn nào dưới 6.5 */
-    public function getScholarship(): string
+    /**
+     * Điều kiện học bổng: điểm trung bình >= 8.0 và không có môn nào dưới 6.5
+     * @return bool
+     */
+    public function getScholarship(): bool
     {
         $minScore = min($this->scoreHtml, $this->scoreCss, $this->scorePhp);
-        return ($this->getAverage() >= 8.0 && $minScore >= 6.5) ? "Có" : "Không";
+
+        return $this->getAverage() >= 8.0 && $minScore >= 6.5;
     }
 
-    /** Hiển thị 1 dòng <tr> trong bảng */
+    /**
+     * Hiển thị thông tin sinh viên trên 1 dòng <tr>...</tr>
+     * (các thẻ <table>, <thead>, <tbody> do trang gọi tạo ra)
+     */
     public function showInfo(): void
     {
+        $rank = $this->getRank();
+        $rankClass = [
+            "Xuất sắc"   => "bg-success",
+            "Giỏi"       => "bg-primary",
+            "Khá"        => "bg-info text-dark",
+            "Trung bình" => "bg-warning text-dark",
+            "Yếu"        => "bg-danger",
+        ][$rank];
+
+        $scholarship = $this->getScholarship()
+            ? "<span class='badge bg-success'>Có</span>"
+            : "<span class='badge bg-secondary'>Không</span>";
+
+        $id     = htmlspecialchars($this->studentId);
+        $name   = htmlspecialchars($this->fullName);
+        $gender = htmlspecialchars($this->gender);
+        $class  = htmlspecialchars($this->className);
+        $total  = number_format($this->getTotalScore(), 1);
+
         echo "
-        <tr>
-            <td>{$this->studentId}</td>
-            <td>{$this->fullName}</td>
-            <td>{$this->gender}</td>
-            <td>{$this->birthYear}</td>
-            <td>{$this->getAge()}</td>
-            <td>{$this->scoreHtml}</td>
-            <td>{$this->scoreCss}</td>
-            <td>{$this->scorePhp}</td>
-            <td>{$this->getTotalScore()}</td>
-            <td>{$this->getRank()}</td>
-            <td>{$this->getScholarship()}</td>
-        </tr>
+            <tr>
+                <td>{$id}</td>
+                <td>{$name}</td>
+                <td>{$gender}</td>
+                <td>{$class}</td>
+                <td>{$this->birthYear}</td>
+                <td>{$this->scoreHtml}</td>
+                <td>{$this->scoreCss}</td>
+                <td>{$this->scorePhp}</td>
+                <td>{$total}</td>
+                <td>{$this->getAge()}</td>
+                <td><span class='badge {$rankClass}'>{$rank}</span></td>
+                <td>{$scholarship}</td>
+            </tr>
         ";
     }
 }
