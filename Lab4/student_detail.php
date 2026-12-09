@@ -3,7 +3,6 @@ require_once __DIR__ . "/dao/StudentDAO.php";
 
 $pageTitle = "Chi tiết sinh viên";
 
-// Kiểm tra trên URL có tham số id hợp lệ hay không
 $id = filter_var($_GET["id"] ?? '', FILTER_VALIDATE_INT);
 if ($id === false) {
     header("Location: student_index.php");

@@ -5,8 +5,6 @@ $pageTitle = "Danh sách sinh viên";
 
 $studentDAO = new StudentDAO();
 $students = $studentDAO->getAll();
-
-// Thông báo sau khi thêm/sửa/xóa thành công
 $flashMessages = [
     'added'   => 'Thêm sinh viên thành công.',
     'updated' => 'Cập nhật sinh viên thành công.',
@@ -61,7 +59,7 @@ require_once __DIR__ . "/includes/header.php";
                             <td>
                                 <a href="student_detail.php?id=<?= $student->id ?>" class="btn btn-info btn-sm">Chi tiết</a>
                                 <a href="student_edit.php?id=<?= $student->id ?>" class="btn btn-warning btn-sm">Sửa</a>
-                                <!-- Xóa bằng POST, xác nhận bằng confirm() (assets/script.js) -->
+                        
                                 <form action="student_delete.php" method="post" class="d-inline js-confirm-delete" data-name="<?= htmlspecialchars($student->fullName) ?>">
                                     <input type="hidden" name="id" value="<?= $student->id ?>">
                                     <button type="submit" class="btn btn-danger btn-sm">Xóa</button>

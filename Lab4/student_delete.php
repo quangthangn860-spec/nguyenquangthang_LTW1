@@ -3,7 +3,6 @@ require_once __DIR__ . "/dao/StudentDAO.php";
 
 $pageTitle = "Xóa sinh viên";
 
-// Chỉ chấp nhận yêu cầu xóa gửi bằng POST
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: student_index.php");
     exit;
@@ -12,13 +11,11 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 $studentDAO = new StudentDAO();
 $error = "";
 
-// Kiểm tra id
 $id = filter_var($_POST["id"] ?? '', FILTER_VALIDATE_INT);
 
 if ($id === false) {
     $error = "Mã sinh viên (id) không hợp lệ.";
 } elseif ($studentDAO->getById($id) === null) {
-    // Kiểm tra sinh viên có tồn tại hay không
     $error = "Không tìm thấy sinh viên cần xóa.";
 } else {
     try {

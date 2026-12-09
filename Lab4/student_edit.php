@@ -4,7 +4,6 @@ require_once __DIR__ . "/includes/validation.php";
 
 $pageTitle = "Sửa sinh viên";
 
-// Nhận id từ URL
 $id = filter_var($_GET["id"] ?? '', FILTER_VALIDATE_INT);
 if ($id === false) {
     header("Location: student_index.php");
@@ -12,14 +11,13 @@ if ($id === false) {
 }
 
 $studentDAO = new StudentDAO();
-$student = $studentDAO->getById($id);   // null nếu không tồn tại
+$student = $studentDAO->getById($id);   
 
 $errors  = [];
 $message = "";
 $values  = [];
 
 if ($student !== null) {
-    // Hiển thị thông tin hiện tại lên Form
     $values = [
         'studentCode' => $student->studentCode,
         'fullName'    => $student->fullName,
@@ -28,7 +26,6 @@ if ($student !== null) {
     ];
 
     if ($_SERVER["REQUEST_METHOD"] === "POST") {
-        // Validation (bỏ qua chính sinh viên này khi kiểm tra trùng mã); giữ lại dữ liệu đã nhập
         [$errors, $values] = validateStudentInput($_POST, $studentDAO, $id);
 
         if (count($errors) === 0) {
@@ -75,7 +72,6 @@ require_once __DIR__ . "/includes/header.php";
             </div>
         <?php endif; ?>
 
-        <!-- Không có action: gửi về chính URL hiện tại (giữ nguyên ?id=...) -->
         <form method="post">
             <div class="mb-3">
                 <label class="form-label" for="studentCode">Mã sinh viên</label>

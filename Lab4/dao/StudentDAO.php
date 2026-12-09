@@ -2,9 +2,6 @@
 require_once __DIR__ . "/../config/Database.php";
 require_once __DIR__ . "/../models/Student.php";
 
-/**
- * StudentDAO (Data Access Object): làm việc với bảng students.
- */
 class StudentDAO
 {
     // kết nối
@@ -106,8 +103,6 @@ class StudentDAO
 
         return $stmt->execute();
     }
-
-    // Xóa sinh viên theo id
     public function delete(int $id): bool
     {
         $sql = "DELETE FROM students WHERE id = ?";

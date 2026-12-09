@@ -8,7 +8,6 @@ class Student
     public string $gender;
     public ?string $createdAt = null;
 
-    // Không đưa id vào constructor: id do MySQL tự sinh (AUTO_INCREMENT)
     public function __construct(
         string $studentCode,
         string $fullName,
